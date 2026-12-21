@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Supermarkt Dungeon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>SUPERMARKT DUNGEON</h1>
+        <p>3:00 Uhr. Der Laden ist zu. Deine Liste nicht.</p>
+      </header>
+
+      <section id="game-shell" aria-label="Supermarkt Dungeon Spiel">
+        <canvas id="game" width="960" height="640"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <h2 id="overlay-title">SUPERMARKT DUNGEON</h2>
+            <p id="overlay-text"></p>
+            <div id="overlay-content"></div>
+            <button id="primary-button" type="button">Einkauf starten</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        WASD bewegen · Maus zielen · Linksklick Dose werfen · E Kasse · Esc Pause
+      </footer>
+    </main>
+
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
