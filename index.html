@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bobo – Zeitreise-Babysitter</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-panel">
+            <div id="hearts" class="hearts"></div>
+            <div id="epoch-label" class="epoch-label"></div>
+          </div>
+          <div class="hud-panel objective-panel">
+            <div class="hud-label">AKTUELLES ZIEL</div>
+            <div id="objective-text"></div>
+          </div>
+          <div class="hud-panel">
+            <div id="photos-label" class="hud-label"></div>
+            <div id="seed-label" class="seed-label"></div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="hud-panel baby-panel">
+            <div class="hud-label">BOBO</div>
+            <div class="meter-row"><span>Schlaf</span><div class="meter"><div id="sleep-bar"></div></div></div>
+            <div class="meter-row"><span>Hunger</span><div class="meter"><div id="hunger-bar"></div></div></div>
+            <div class="meter-row"><span>Windel</span><div class="meter"><div id="diaper-bar"></div></div></div>
+            <div class="meter-row"><span>Zeitkraft</span><div class="meter time-meter"><div id="time-bar"></div></div></div>
+          </div>
+
+          <div class="hud-panel tools-panel">
+            <div class="hud-label">TOOLS</div>
+            <div id="tools-label"></div>
+          </div>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+        <div id="controls-hint" class="controls-hint">
+          WASD bewegen · Space Beruhigen · F Flasche · C Windel · T Spielzeugauto · E Ziel · Esc Pause
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h1 id="overlay-title">BOBO</h1>
+          <p id="overlay-subtitle">Zeitreise-Babysitter</p>
+          <p id="overlay-text"></p>
+          <div id="overlay-content"></div>
+          <button id="primary-button" type="button">Run starten</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
