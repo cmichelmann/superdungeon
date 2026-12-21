@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #05070d;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-top,
+.hud-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-top {
+  top: 18px;
+  align-items: flex-start;
+}
+
+.hud-bottom {
+  bottom: 54px;
+  align-items: flex-end;
+}
+
+.hud-panel {
+  min-width: 190px;
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  background: rgba(8, 12, 22, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.objective-panel {
+  max-width: 420px;
+  text-align: center;
+}
+
+.hud-label {
+  margin-bottom: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.hearts {
+  color: #fb7185;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.epoch-label {
+  margin-top: 4px;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#objective-text {
+  color: #f8fafc;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.seed-label {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.baby-panel {
+  width: 280px;
+}
+
+.meter-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1e293b;
+}
+
+.meter > div {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #38bdf8;
+  transition: width 0.15s linear;
+}
+
+#hunger-bar {
+  background: #fb923c;
+}
+
+#diaper-bar {
+  background: #a78bfa;
+}
+
+.time-meter > div {
+  background: #f472b6;
+}
+
+.tools-panel {
+  min-width: 230px;
+}
+
+#tools-label {
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  max-width: min(680px, 86vw);
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.88);
+  color: #f8fafc;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.controls-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.45), rgba(2, 6, 23, 0.92));
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  width: min(620px, 92vw);
+  padding: 30px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 20px;
+  background: rgba(8, 12, 22, 0.92);
+  text-align: center;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+.panel h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(36px, 7vw, 72px);
+  letter-spacing: 0.08em;
+}
+
+#overlay-subtitle {
+  margin: 4px 0 18px;
+  color: #f472b6;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#overlay-text {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+#overlay-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #f472b6;
+  color: #111827;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: #f9a8d4;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#overlay-content button {
+  background: #334155;
+  color: #f8fafc;
+}
+
+#overlay-content button:hover,
+#overlay-content button:focus-visible {
+  background: #475569;
+}
+
+@media (max-width: 760px) {
+  .hud-top,
+  .hud-bottom {
+    left: 10px;
+    right: 10px;
+  }
+
+  .hud-panel {
+    min-width: 0;
+    padding: 9px 10px;
+  }
+
+  .objective-panel {
+    display: none;
+  }
+
+  .baby-panel {
+    width: 220px;
+  }
+
+  .tools-panel {
+    min-width: 0;
+  }
+
+  .controls-hint {
+    font-size: 10px;
+  }
+}
